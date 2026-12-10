@@ -71,7 +71,10 @@ def page(route,title,desc,body,cls=''):
         motion_js = '<link rel="stylesheet" href="/assets/inspection.css"><link rel="stylesheet" href="/assets/studio.css"><script defer src="/assets/inspection.js"></script><script defer src="/assets/studio.js"></script>'
         if route=='products':
             motion_js += '<link rel="stylesheet" href="/assets/motion.css"><script defer src="/assets/sequences.js"></script>'
-    navigation = nav() if route else '<a class="skip" href="#hero">Skip to the hero</a><div id="page-top"></div>'
+    navigation = nav()
+    if not route:
+        opening = '<div id="page-top"></div><a class="skip" href="#hero">Skip the film</a><div id="door-opening"></div>'
+        navigation = opening + navigation.replace('id="page-top"', 'id="primary-nav"')
     if not route:
         motion_js += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap"><link rel="stylesheet" href="/assets/intro/opening.css"><script type="module" src="/assets/intro/opening.js"></script>'
     file.write_text(f'''<!doctype html>
@@ -137,7 +140,7 @@ def faqs():
 def book():
     return f'''<div class="casebook"><div class="book-top"><strong>Position review</strong><small>FW-024 / {SIM}</small></div><div class="bay-row reveal"><b>A</b><span>618 confirmed</span><small>✓ Witness linked</small></div><div class="bay-row reveal"><b>B</b><span>Source missing</span><small>∥ On hold</small></div><div class="book-actions">{link('Inspect the sources','/demo/')}{link('Guided demo','/request-demo/')}</div></div>'''
 def home():
-    return f'''<div id="door-opening"><a href="#hero">Continue to FurnaceWitness</a></div><section class="hero" id="hero" tabindex="-1" aria-label="After the furnace run">{film()}<article>{label('Heat-treatment witness coverage')}<h2 class="run-title">After the<br><i>furnace run.</i></h2><p>Follow each witness back to its place in the load, before the release decision reaches your desk.</p><div class="actions">{btn('Explore the demo','/demo/','pale')}<a href="#products">View the products &nbsp; ↓</a></div></article>{evidence_plate()}<div class="hero-caption"><div class="hero-playback"><button class="film-control" type="button" aria-label="Pause hero motion">Ⅱ</button><button class="intro-control" type="button">Skip opening</button></div></div></section>
+    return f'''<section class="hero" id="hero" tabindex="-1" aria-label="After the furnace run">{film()}<article>{label('Heat-treatment witness coverage')}<h1 class="run-title">After the<br><i>furnace run.</i></h1><p>Follow each witness back to its place in the load, before the release decision reaches your desk.</p><div class="actions">{btn('Explore the demo','/demo/','pale')}<a href="#products">View the products &nbsp; ↓</a></div></article>{evidence_plate()}<div class="hero-caption"><div class="hero-playback"><button class="film-control" type="button" aria-label="Pause hero motion">Ⅱ</button><button class="intro-control" type="button">Skip opening</button></div></div></section>
 {story()}{transit()}{rack_studio()}{dashboard()}
 {homepage_rail('products')}
 {homepage_rail('use-cases')}
