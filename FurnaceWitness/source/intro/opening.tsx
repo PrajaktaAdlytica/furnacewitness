@@ -1,6 +1,7 @@
 import React, {useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import './opening.css';
+import {flyThrough} from './doorPassage';
 
 function Opening() {
   const film=useRef<HTMLVideoElement>(null);
@@ -12,23 +13,24 @@ function Opening() {
     const video=film.current;
     video?.pause();
     if(cinematic && !pref.matches && video && video.readyState>=2){
-      // Carry the exact outgoing frame across the scroll so the two shots overlap.
       const bridge=document.createElement('canvas');
       bridge.className='door-bridge';
       bridge.setAttribute('aria-hidden','true');
-      bridge.width=video.videoWidth;bridge.height=video.videoHeight;
-      bridge.style.objectFit=getComputedStyle(video).objectFit;
-      bridge.style.objectPosition=getComputedStyle(video).objectPosition;
-      const ctx=bridge.getContext('2d');
-      if(ctx){
-        ctx.drawImage(video,0,0);
-        document.body.append(bridge);
-        const dissolve=bridge.animate([
-          {opacity:1,transform:'scale(1)',offset:0},
-          {opacity:.92,transform:'scale(1.025)',offset:.2},
-          {opacity:0,transform:'scale(1.085)',offset:1}
-        ],{duration:1150,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-        dissolve.finished.then(()=>bridge.remove(),()=>bridge.remove());
+      document.body.append(bridge);
+      if(!flyThrough(video,bridge)){
+        // Retain the doorway-centered move on devices without a graphics context.
+        const still=document.createElement('canvas');
+        still.className=bridge.className;
+        still.setAttribute('aria-hidden','true');
+        still.width=video.videoWidth;still.height=video.videoHeight;
+        still.style.objectFit=getComputedStyle(video).objectFit;
+        const ctx=still.getContext('2d');
+        bridge.replaceWith(still);
+        if(ctx){
+          ctx.drawImage(video,0,0);
+          const movement=still.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.6)',opacity:1,offset:.5},{transform:'scale(3)',opacity:0}],{duration:1500,easing:'ease-in-out',fill:'forwards'});
+          movement.finished.then(()=>still.remove(),()=>still.remove());
+        }else still.remove();
       }
     }
     hero.focus({preventScroll:true});
