@@ -1,0 +1,8 @@
+FurnaceWitness-*
+homepage-directions
+visual-directions
+*.zip
+*.pdf
+*.md
+FurnaceWitness/source
+.env*

@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node build-release.mjs",
+  "outputDirectory": "public",
+  "trailingSlash": true
+}

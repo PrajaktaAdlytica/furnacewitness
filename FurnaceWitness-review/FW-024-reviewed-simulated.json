@@ -1,0 +1,69 @@
+{
+  "label": "DEMO · SIMULATED DATA",
+  "case": "FW-024",
+  "diagram": "LD-024 Rev C",
+  "recordRevision": 2,
+  "reviewer": "R. Vale",
+  "interval": "2026-11-18 09:00–09:20 UTC",
+  "positions": [
+    {
+      "bay": "A",
+      "witness": "618",
+      "status": "Supported",
+      "sources": [
+        "PL-024 v2",
+        "CH-01 v1",
+        "CH-02 v1"
+      ]
+    },
+    {
+      "bay": "B",
+      "status": "On hold",
+      "reason": "No linked witness for the required interval"
+    }
+  ],
+  "sources": [
+    {
+      "id": "LD-024",
+      "revision": "Rev C",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "TAG-024",
+      "revision": "v1",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "PL-024",
+      "revision": "v2",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "CH-01",
+      "revision": "v1",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "CH-02",
+      "revision": "v1",
+      "date": "2026-11-18"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-10T10:09:37.997Z",
+      "reviewer": "R. Vale",
+      "from": "open",
+      "to": "identity",
+      "note": "Confirmed 618 in Bay A using PL-024 v2 and the original tag."
+    },
+    {
+      "at": "2026-12-10T10:09:38.063Z",
+      "reviewer": "R. Vale",
+      "from": "identity",
+      "to": "reviewed",
+      "note": "CH-02 also belongs to Bay A. Held Bay B for missing witness evidence and marked the finding reviewed."
+    }
+  ],
+  "batchRelease": "Separate qualified-engineer decision"
+}
