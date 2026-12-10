@@ -33,10 +33,7 @@
       const x = clamp((introTime-start)/(end-start));
       return x*x*(3-2*x);
     };
-    hero.style.setProperty('--text-in',ease(280,1050));
-    hero.style.setProperty('--head-in',ease(400,1300));
-    hero.style.setProperty('--body-in',ease(600,1500));
-    hero.style.setProperty('--action-in',ease(800,1700));
+    hero.style.setProperty('--text-in',ease(1050,1830));
     hero.style.setProperty('--plate-in',ease(2340,3140));
     hero.style.setProperty('--rack-build',ease(2750,4130));
     hero.style.setProperty('--rack-a',ease(3680,4350));
@@ -194,6 +191,7 @@
   let pending=false;
   function scrollUpdate(){
     pending=false;
+    one('#primary-nav')?.classList.toggle('past-hero',hero.getBoundingClientRect().top < -48);
     drawHandoff();
     const sr=story.getBoundingClientRect(), pageProgress=clamp((innerHeight*.55-sr.top)/sr.height);
     if(sr.top<innerHeight && sr.bottom>0 && !reduced.matches){

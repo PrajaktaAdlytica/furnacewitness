@@ -7,10 +7,12 @@ html:has(.door-stage){overflow-x:clip}
 .door-progress{width:clamp(64px,9vw,150px);height:2px;background:#ffffff4a}.door-progress i{display:block;height:100%;background:#efdcd1;transform-origin:left;transform:scaleX(var(--played));transition:transform .25s linear}
 .home #primary-nav{--bar:80px;position:sticky;z-index:15;top:0;height:var(--bar);margin:0 0 calc(-1 * var(--bar));padding:0 var(--gutter);background:#171f36f5;color:#fbf6f1;backdrop-filter:blur(12px)}
 #hero{outline:0}
-.home .hero article{opacity:1;transform:none;text-align:right}
-.home .hero article p{margin-left:auto}.home .hero article .actions{justify-content:flex-end}
-.home .hero article>*{opacity:var(--head-in,1);transform:translateY(calc((1 - var(--head-in,1))*-16px))}
-.home .hero article>.kicker{opacity:var(--text-in,1)}.home .hero article>p{opacity:var(--body-in,1)}.home .hero article>.actions{opacity:var(--action-in,1)}
 @media(max-width:700px){.home #primary-nav{--bar:70px}.door-stage video{object-fit:contain;background:#08090d}.film-endbar{bottom:max(7svh,24px)}}
 @keyframes door-light{from{opacity:.3}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.door-stage video{animation:none}.door-progress{display:none}}
+
+.home #primary-nav{--bar:90px;margin-inline:var(--gutter);padding-inline:0;background:transparent;backdrop-filter:none;transition:background .3s}
+.home #primary-nav.past-hero{margin-inline:0;padding-inline:var(--gutter);background:#171f36f5;backdrop-filter:blur(12px)}
+.door-bridge{position:fixed;inset:0;width:100%;height:100svh;z-index:35;pointer-events:none;background:#08090d;transform-origin:50% 57%}
+@media(max-width:800px){.home #primary-nav{--bar:78px}}
+@media(max-width:700px){.home #primary-nav{--bar:70px}}
