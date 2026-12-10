@@ -10,8 +10,10 @@ from motion import film, evidence_plate, story, transit
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 SIM = 'DEMO · SIMULATED DATA'
-MARK = '<svg viewBox="0 0 32 32" aria-hidden="true" class="brand-mark"><path fill="currentColor" d="M2 7h6v17H2zm10-4h6v21h-6zm10 7h6v14h-6zM2 27h26v3H2z"/></svg>'
-BRAND = f'<a href="/" class="brand" aria-label="FurnaceWitness home">{MARK}FurnaceWitness</a>'
+MARK = '<img class="brand-mark" src="/assets/brand/symbol-light.svg" width="25" height="25" alt="FurnaceWitness">'
+def brand(surface):
+    return f'<a href="/" class="brand" aria-label="FurnaceWitness home"><img src="/assets/brand/logo-{surface}.svg" width="205" height="32" alt="FurnaceWitness"></a>'
+
 ICONS = [
     '<path d="M13 7h39v40H13zm7 8h25m-25 8h17m-17 8h23M7 14v40h39"/>',
     '<rect x="8" y="10" width="54" height="38"/><path d="M35 10v38m-20-17 6 5 9-13m12 5h13"/>',
@@ -54,13 +56,13 @@ def glyph(name):
         'Menu':'M3 6h18M3 12h18M3 18h18'
     }
     return f'<svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{paths[name]}"/></svg>'
-def nav():
+def nav(surface='light'):
     products=''.join(f'<a href="/products/{s}/">{n}<span>{v}</span></a>' for s,n,v,*_ in PRODUCTS)
-    return f'''<a class="skip" href="#main">Skip to content</a><header class="nav" id="page-top">{BRAND}<button class="menu-toggle" aria-controls="navlinks" aria-expanded="false">Menu {glyph('Menu')}</button><nav id="navlinks" aria-label="Main navigation"><details class="product-menu"><summary>{glyph('Products')}Products</summary><div class="dropdown">{products}<a href="/products/">All products ↗</a></div></details><a href="/platform/">{glyph('Platform')}Platform</a><a href="/pricing/">{glyph('Pricing')}Pricing</a><a href="/sign-in/">{glyph('Sign in')}Sign in</a>{btn('Request a paid pilot','/pilot/#request','navcta')}</nav></header>'''
+    return f'''<a class="skip" href="#main">Skip to content</a><header class="nav" id="page-top">{brand(surface)}<button class="menu-toggle" aria-controls="navlinks" aria-expanded="false">Menu {glyph('Menu')}</button><nav id="navlinks" aria-label="Main navigation"><details class="product-menu"><summary>{glyph('Products')}Products</summary><div class="dropdown">{products}<a href="/products/">All products ↗</a></div></details><a href="/platform/">{glyph('Platform')}Platform</a><a href="/pricing/">{glyph('Pricing')}Pricing</a><a href="/sign-in/">{glyph('Sign in')}Sign in</a>{btn('Request a paid pilot','/pilot/#request','navcta')}</nav></header>'''
 def footer():
     cols=[('Products',[(p[1],'/products/'+p[0]+'/') for p in PRODUCTS]),('Explore',[('Platform','/platform/'),('Use cases','/solutions/'),('Why change','/why-change/'),('Witness Review demo','/demo/')]),('Evaluate',[('Paid pilot','/pilot/'),('Pricing','/pricing/'),('Scorecard','/results/'),('Request a demo','/request-demo/')]),('Company',[('About','/about/'),('Resources','/resources/'),('Trust','/trust/'),('Contact','/contact/'),('Sign in','/sign-in/')])]
     groups=''.join(f'<div class="footer-column"><b>{glyph(title)}{title}</b>'+''.join(f'<a href="{u}">{n}</a>' for n,u in items)+'</div>' for title,items in cols)
-    return f'''<footer><svg class="footer-signal" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40H150C247 40 266 33 302 31S389 9 448 12 525 3 589 6 678 5 737 5H1000"/></svg><div class="footer-grid"><div>{BRAND}<p>Heat-treatment witness coverage.</p></div>{groups}</div><div class="footer-end"><span>© 2026 FurnaceWitness · Research-stage concept</span><div><a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a><a href="#page-top" class="footer-top">{glyph('Top')}Back to top</a></div></div></footer>'''
+    return f'''<footer><svg class="footer-signal" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40H150C247 40 266 33 302 31S389 9 448 12 525 3 589 6 678 5 737 5H1000"/></svg><div class="footer-grid"><div>{brand('dark')}<p>Heat-treatment witness coverage.</p></div>{groups}</div><div class="footer-end"><span>© 2026 FurnaceWitness · Research-stage concept</span><div><a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a><a href="#page-top" class="footer-top">{glyph('Top')}Back to top</a></div></div></footer>'''
 def page(route,title,desc,body,cls=''):
     file=ROOT/route/'index.html' if route!='404' else ROOT/'404.html'
     file.parent.mkdir(parents=True,exist_ok=True)
@@ -71,14 +73,14 @@ def page(route,title,desc,body,cls=''):
         motion_js = '<link rel="stylesheet" href="/assets/inspection.css"><link rel="stylesheet" href="/assets/studio.css"><script defer src="/assets/inspection.js"></script><script defer src="/assets/studio.js"></script>'
         if route=='products':
             motion_js += '<link rel="stylesheet" href="/assets/motion.css"><script defer src="/assets/sequences.js"></script>'
-    navigation = nav()
+    navigation = nav('light' if route else 'dark')
     if not route:
         opening = '<div id="page-top"></div><a class="skip" href="#hero">Skip the film</a><div id="door-opening"></div>'
         navigation = opening + navigation.replace('id="page-top"', 'id="primary-nav"')
     if not route:
         motion_js += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap"><link rel="stylesheet" href="/assets/intro/opening.css"><script type="module" src="/assets/intro/opening.js"></script>'
     file.write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#28356e"><title>{escape(title)} · FurnaceWitness</title><meta name="description" content="{escape(desc,quote=True)}"><meta property="og:title" content="{escape(title,quote=True)} · FurnaceWitness"><meta property="og:description" content="{escape(desc,quote=True)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{preload}<script defer src="/assets/site.js"></script>{motion_js}</head><body class="{cls}">{navigation}<main id="main">{body}</main>{footer()}</body></html>''')
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#28356e"><title>{escape(title)} · FurnaceWitness</title><meta name="description" content="{escape(desc,quote=True)}"><meta property="og:title" content="{escape(title,quote=True)} · FurnaceWitness"><meta property="og:description" content="{escape(desc,quote=True)}"><link rel="icon" sizes="16x16" href="/assets/brand/favicon-16.png"><link rel="icon" sizes="32x32" href="/assets/brand/favicon-32.png"><link rel="icon" sizes="any" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{preload}<script defer src="/assets/site.js"></script>{motion_js}</head><body class="{cls}">{navigation}<main id="main">{body}</main>{footer()}</body></html>''')
 def pagehero(kicker,title,lead,action=''):
     return f'<section class="innerhero pad">{label(kicker)}<h1>{title}</h1><p class="lead">{lead}</p>{action}</section>'
 def deck(entries):

@@ -27,3 +27,6 @@ footer.footer-seen .footer-column{animation:footer-lift .58s ease-out backwards}
 @keyframes footer-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes footer-lift{from{opacity:.45;transform:translateY(9px)}to{opacity:1;transform:none}}
 @media(min-width:701px) and (max-width:1020px){.nav nav{gap:11px}.nav nav>a>.nav-glyph,.product-menu summary>.nav-glyph{width:13px;margin-right:3px}.nav .navcta{padding-inline:10px}}
+
+.brand>img{display:block;width:clamp(144px,17vw,205px);height:auto;max-width:100%}
+footer .brand>img{width:195px}
