@@ -26,6 +26,10 @@
   let clock = 0, previous = 0, filmFallback = 0;
   const hero = one('.hero');
   const introControl = one('.intro-control');
+  const entry = one('.resonance');
+  let entering = document.documentElement.classList.contains('watching') &&
+    typeof playResonance === 'function' && !scrollY;
+  let hallReady = !entering;
   const introDuration = 5250;
   let introTime = reduced.matches ? introDuration : 0;
   function paintOpening() {
@@ -78,12 +82,12 @@
     clock=0;
     const dt=previous?Math.min(120,now-previous):0;
     previous=now;
-    const filmMoving=filmVisible && filmOn && !document.hidden;
+    const filmMoving=hallReady && filmVisible && filmOn && !document.hidden;
     const scopeMoving=active===2 && scopeVisible && traceAuto && !document.hidden;
     if(filmMoving) {
       filmFallback=(filmFallback+dt/1000)%9;
       const t=film.readyState>=2 && !film.paused ? film.currentTime/(film.duration||9) : filmFallback/9;
-      if(introTime<introDuration) {introTime=Math.min(introDuration,introTime+dt);paintOpening();}
+      if(!entering && introTime<introDuration) {introTime=Math.min(introDuration,introTime+dt);paintOpening();}
       wave.style.strokeDashoffset=1-t;
       filmCursor.setAttribute('transform','translate('+320*t+' 0)');
       filmTime.textContent=timeLabel(1200*t,false);
@@ -98,7 +102,7 @@
   }
   function wake(){if(!clock){previous=0;clock=requestAnimationFrame(tick);}}
   function filmPlayback(){
-    if(filmOn && filmVisible && !document.hidden){
+    if(hallReady && filmOn && filmVisible && !document.hidden){
       if(!film.getAttribute('src')){
         const small=innerWidth<740?'-small':'';
         film.src='/assets/after-the-run'+small+(film.canPlayType('video/mp4')?'.mp4':'.webm');
@@ -229,5 +233,20 @@
     if(reduced.matches){introTime=introDuration;paintOpening();}
     filmPlayback();displayTrace();queueScroll();
   });
+  if (entering) {
+    playResonance(entry, () => {
+      hallReady = true;
+      filmPlayback();
+    }, animate => {
+      hallReady = true;
+      entering = false;
+      introTime = animate ? 880 : introDuration;
+      paintOpening();
+      filmPlayback();
+    });
+  } else {
+    document.documentElement.classList.remove('watching');
+    entry.remove();
+  }
   displayTrace();select(0);scrollUpdate();filmPlayback();
 })();

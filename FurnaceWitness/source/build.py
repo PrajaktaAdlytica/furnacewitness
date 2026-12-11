@@ -87,6 +87,24 @@ def footer():
     cols=[('Products',[(p[1],'/products/'+p[0]+'/') for p in PRODUCTS]),('Explore',[('Platform','/platform/'),('Use cases','/solutions/'),('Why change','/why-change/'),('Witness Review demo','/demo/')]),('Evaluate',[('Paid pilot','/pilot/'),('Pricing','/pricing/'),('Scorecard','/results/'),('Request a demo','/request-demo/')]),('Company',[('About','/about/'),('Team','/team/'),('Resources','/resources/'),('Trust','/trust/'),('Contact','/contact/'),('Sign in','/sign-in/')])]
     groups=''.join(f'<div class="footer-column"><b>{glyph(title)}{title}</b>'+''.join(f'<a href="{u}">{n}</a>' for n,u in items)+'</div>' for title,items in cols)
     return f'''<footer><svg class="footer-signal" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40H150C247 40 266 33 302 31S389 9 448 12 525 3 589 6 678 5 737 5H1000"/></svg><div class="footer-grid"><div>{brand('dark')}<p>Heat-treatment witness coverage.</p></div>{groups}</div><div class="footer-end"><span>© 2026 FurnaceWitness · Research-stage concept</span><div><a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a><a href="#page-top" class="footer-top">{glyph('Top')}Back to top</a></div></div></footer>'''
+def resonance():
+    # Use the original three Temper facets, lit by the copper plate.
+    mark = ET.parse(ASSETS/'brand/symbol-light.svg').getroot()
+    shapes = mark.findall('{http://www.w3.org/2000/svg}path')
+    metal = ['#b17657', '#f2cfad', '#d3936d', '#ffe6cb', '#efb486', '#fff3da']
+    paths = [f'<path fill="{metal[i]}" d="{p.get("d")}"/>' for i,p in enumerate(shapes)]
+    blades = ''.join(f'<g>{paths[i]}{paths[i+1]}</g>' for i in range(0,len(paths),2))
+    return f'''<div class="resonance">
+    <video muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <svg class="resonance-emblem" viewBox="0 0 96 96" aria-hidden="true">{blades}</svg>
+    <button type="button" aria-label="Skip opening film">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" opacity=".25"/>
+        <circle class="elapsed" cx="24" cy="24" r="22" pathLength="1"/>
+        <path d="m18 21 6 6 6-6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button></div>'''
+
 def page(route,title,desc,body,cls=''):
     file=ROOT/route/'index.html' if route!='404' else ROOT/'404.html'
     file.parent.mkdir(parents=True,exist_ok=True)
@@ -101,7 +119,17 @@ def page(route,title,desc,body,cls=''):
         motion_js += '<link rel="stylesheet" href="/assets/team.css">'
     navigation = nav('light' if route else 'dark')
     if not route:
-        navigation = '<div id="page-top"></div>' + navigation.replace('id="page-top"', 'id="primary-nav"')
+        preload += '''<link rel="stylesheet" href="/assets/resonance.css">
+        <script>
+        if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !navigator.connection?.saveData && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+            document.documentElement.classList.add('watching');
+            window.addEventListener('DOMContentLoaded', () => {
+                if (!document.querySelector('.resonance video[src]')) document.documentElement.classList.remove('watching');
+            });
+        }
+        </script><script defer src="/assets/resonance.js"></script>'''
+        navigation = '<div id="page-top"></div>' + resonance() + navigation.replace('id="page-top"', 'id="primary-nav"')
     file.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#28356e"><title>{escape(title)} · FurnaceWitness</title><meta name="description" content="{escape(desc,quote=True)}"><meta property="og:title" content="{escape(title,quote=True)} · FurnaceWitness"><meta property="og:description" content="{escape(desc,quote=True)}"><link rel="icon" sizes="16x16" href="/assets/brand/favicon-16.png"><link rel="icon" sizes="32x32" href="/assets/brand/favicon-32.png"><link rel="icon" sizes="any" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{preload}<script defer src="/assets/site.js"></script>{motion_js}</head><body class="{cls}">{navigation}<main id="main">{body}</main>{footer()}</body></html>''')
 def pagehero(kicker,title,lead,action=''):
