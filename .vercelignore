@@ -6,3 +6,5 @@ visual-directions
 *.md
 FurnaceWitness/source
 .env*
+
+public/
