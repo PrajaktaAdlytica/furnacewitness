@@ -101,10 +101,7 @@ def page(route,title,desc,body,cls=''):
         motion_js += '<link rel="stylesheet" href="/assets/team.css">'
     navigation = nav('light' if route else 'dark')
     if not route:
-        opening = '<div id="page-top"></div><a class="skip" href="#hero">Skip the film</a><div id="door-opening"></div>'
-        navigation = opening + navigation.replace('id="page-top"', 'id="primary-nav"')
-    if not route:
-        motion_js += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap"><link rel="stylesheet" href="/assets/intro/opening.css"><script type="module" src="/assets/intro/opening.js"></script>'
+        navigation = '<div id="page-top"></div>' + navigation.replace('id="page-top"', 'id="primary-nav"')
     file.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#28356e"><title>{escape(title)} · FurnaceWitness</title><meta name="description" content="{escape(desc,quote=True)}"><meta property="og:title" content="{escape(title,quote=True)} · FurnaceWitness"><meta property="og:description" content="{escape(desc,quote=True)}"><link rel="icon" sizes="16x16" href="/assets/brand/favicon-16.png"><link rel="icon" sizes="32x32" href="/assets/brand/favicon-32.png"><link rel="icon" sizes="any" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{preload}<script defer src="/assets/site.js"></script>{motion_js}</head><body class="{cls}">{navigation}<main id="main">{body}</main>{footer()}</body></html>''')
 def pagehero(kicker,title,lead,action=''):
@@ -168,7 +165,7 @@ def faqs():
 def book():
     return f'''<div class="casebook"><div class="book-top"><strong>Position review</strong><small>FW-024 / {SIM}</small></div><div class="bay-row reveal"><b>A</b><span>618 confirmed</span><small>✓ Witness linked</small></div><div class="bay-row reveal"><b>B</b><span>Source missing</span><small>∥ On hold</small></div><div class="book-actions">{link('Inspect the sources','/demo/')}{link('Guided demo','/request-demo/')}</div></div>'''
 def home():
-    return f'''<section class="hero" id="hero" tabindex="-1" aria-label="After the furnace run">{film()}<article>{label('Heat-treatment witness coverage')}<h1 class="run-title">After the<br><i>furnace run.</i></h1><p>Follow each witness back to its place in the load, before the release decision reaches your desk.</p><div class="actions">{btn('Explore the demo','/demo/','pale')}<a href="#products">View the products &nbsp; ↓</a></div></article>{evidence_plate()}<div class="hero-caption"><div class="hero-playback"><button class="film-control" type="button" aria-label="Pause hero motion">Ⅱ</button><button class="intro-control" type="button">Skip opening</button></div></div></section>
+    return f'''<section class="hero" id="hero" tabindex="-1" aria-label="After the furnace run">{film()}<article>{label('Heat-treatment witness coverage')}<h1 class="run-title">After the<br><i>furnace run.</i></h1><p>Follow each witness back to its place in the load, before the release decision reaches your desk.</p><div class="actions">{btn('Explore the demo','/demo/','pale')}<a href="#products">View the products &nbsp; ↓</a></div></article>{evidence_plate()}<div class="hero-caption"><div class="hero-playback"><button class="film-control" type="button" aria-label="Pause hero motion">Ⅱ</button><button class="intro-control" type="button">Skip animation</button></div></div></section>
 {story()}{transit()}{rack_studio()}{dashboard()}
 {homepage_rail('products')}
 {homepage_rail('use-cases')}

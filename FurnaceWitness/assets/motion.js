@@ -38,7 +38,7 @@
     hero.style.setProperty('--rack-build',ease(2750,4130));
     hero.style.setProperty('--rack-a',ease(3680,4350));
     hero.style.setProperty('--rack-b',ease(4240,introDuration));
-    introControl.textContent = introTime>=introDuration?'Replay opening':'Skip opening';
+    introControl.textContent = introTime>=introDuration?'Replay animation':'Skip animation';
   }
   introControl.onclick = () => {
     if(introTime<introDuration)introTime=introDuration;

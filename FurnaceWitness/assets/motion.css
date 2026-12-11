@@ -141,3 +141,11 @@
 @keyframes preview-plot{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes preview-interval{0%{opacity:0;transform:translateX(-196px)}28%{opacity:.8}100%{opacity:1;transform:translateX(0)}}
 @keyframes preview-file{from{opacity:0;transform:translate(40px,56px) rotate(4deg)}to{opacity:1;transform:none}}
+
+/* Keep the navigation over the hero, then give it a solid surface on scroll. */
+html:has(.home){overflow-x:clip}
+.home #primary-nav{--bar:90px;position:sticky;z-index:15;top:0;height:var(--bar);margin:0 var(--gutter) calc(-1 * var(--bar));padding-inline:0;background:transparent;color:#fbf6f1;transition:background .3s}
+.home #primary-nav.past-hero{margin-inline:0;padding-inline:var(--gutter);background:#171f36f5;backdrop-filter:blur(12px)}
+#hero{outline:0}
+@media(max-width:800px){.home #primary-nav{--bar:78px}}
+@media(max-width:700px){.home #primary-nav{--bar:70px}}
