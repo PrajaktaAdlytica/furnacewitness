@@ -1,0 +1,24 @@
+.witness-team {border-top: 1px solid var(--line); background: var(--paper)}
+.witness-team h2 {margin-bottom: clamp(24px, 4vw, 48px)}
+.witness-team ul {display: grid; padding: 0; margin: 0; list-style: none; gap: clamp(14px, 2.3vw, 32px)}
+.witness-team-card {display: block; min-width: 0; background: #f1e4dd; border: 1px solid var(--line)}
+.witness-team-card img {display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover}
+.witness-team-card > div {position: relative; padding: clamp(15px, 2.2vw, 30px)}
+.witness-team-card h3 {font-size: clamp(32px, 3.4vw, 50px)}
+.witness-team-role {margin: 8px 0; font-weight: 650}
+.witness-team-preview ul {grid-template-columns: repeat(3, minmax(0, 1fr))}
+.witness-team-preview .witness-team-card {height: 100%; transition: background-color .2s, border-color .2s}
+.witness-team-preview .witness-team-card > div {padding-right: 44px}
+.witness-team-arrow {position: absolute; right: 16px; top: 18px; transition: transform .2s}
+.witness-team-preview .witness-team-card:is(:hover,:focus-visible) {background: var(--blush); border-color: var(--ink)}
+.witness-team-card:is(:hover,:focus-visible) .witness-team-arrow {transform: translate(3px, -3px)}
+.witness-team-action {margin-top: 22px}
+.witness-team-note {margin-top: 24px; font-size: .85rem}
+.witness-team-roster ul {grid-template-columns: repeat(2, minmax(0, 1fr))}
+.witness-team-roster li {scroll-margin-top: 90px}
+.witness-team-roster li:first-child {grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center}
+.witness-team-roster li:target {border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink)}
+@media (max-width: 680px) {
+  .witness-team-preview ul, .witness-team-roster ul {grid-template-columns: minmax(0, 1fr)}
+  .witness-team-roster li:first-child {display: block}
+}

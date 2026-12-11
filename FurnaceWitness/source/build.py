@@ -59,8 +59,32 @@ def glyph(name):
 def nav(surface='light'):
     products=''.join(f'<a href="/products/{s}/">{n}<span>{v}</span></a>' for s,n,v,*_ in PRODUCTS)
     return f'''<a class="skip" href="#main">Skip to content</a><header class="nav" id="page-top">{brand(surface)}<button class="menu-toggle" aria-controls="navlinks" aria-expanded="false">Menu {glyph('Menu')}</button><nav id="navlinks" aria-label="Main navigation"><details class="product-menu"><summary>{glyph('Products')}Products</summary><div class="dropdown">{products}<a href="/products/">All products ↗</a></div></details><a href="/platform/">{glyph('Platform')}Platform</a><a href="/pricing/">{glyph('Pricing')}Pricing</a><a href="/sign-in/">{glyph('Sign in')}Sign in</a>{btn('Request a paid pilot','/pilot/#request','navcta')}</nav></header>'''
+TEAM = (
+    ('mara-ellis', 'Mara Ellis', 'Founder · Product',
+     'Shapes the workflow for reviewing qualification evidence bay by bay.'),
+    ('daniel-park', 'Daniel Park', 'Data Engineering Lead',
+     'Links furnace traces to original exports, time bases and confirmed witness IDs.'),
+    ('amina-brooks', 'Amina Brooks', 'Quality Systems Lead',
+     'Shapes how reviewers document coverage gaps, holds and release decisions.'),
+)
+
+def team_section(preview=False):
+    profiles = []
+    for slug, name, role, bio in TEAM:
+        portrait = f'<img src="/assets/team/{slug}.webp" alt="" width="760" height="760" loading="lazy" decoding="async">'
+        heading = f'<h3>{name}</h3><p class="witness-team-role">{role}</p>'
+        if preview:
+            profiles.append(f'<li><a class="witness-team-card" href="/team/#{slug}">{portrait}<div>{heading}<span class="witness-team-arrow" aria-hidden="true">↗</span></div></a></li>')
+        else:
+            profiles.append(f'<li id="{slug}" class="witness-team-card">{portrait}<div>{heading}<p>{bio}</p></div></li>')
+    heading = '<h2 id="witness-team-title">Meet the FurnaceWitness team.</h2>' if preview else ''
+    action = f'<p class="witness-team-action">{link("Read the team profiles", "/team/")}</p>' if preview else ''
+    mode = 'preview' if preview else 'roster'
+    accessible_name = 'aria-labelledby="witness-team-title"' if preview else 'aria-label="Team profiles"'
+    return f'<section class="pad witness-team witness-team-{mode}" {accessible_name}>{heading}<ul>{"".join(profiles)}</ul>{action}<p class="witness-team-note">Fictional profiles and AI-generated portraits for the FurnaceWitness concept.</p></section>'
+
 def footer():
-    cols=[('Products',[(p[1],'/products/'+p[0]+'/') for p in PRODUCTS]),('Explore',[('Platform','/platform/'),('Use cases','/solutions/'),('Why change','/why-change/'),('Witness Review demo','/demo/')]),('Evaluate',[('Paid pilot','/pilot/'),('Pricing','/pricing/'),('Scorecard','/results/'),('Request a demo','/request-demo/')]),('Company',[('About','/about/'),('Resources','/resources/'),('Trust','/trust/'),('Contact','/contact/'),('Sign in','/sign-in/')])]
+    cols=[('Products',[(p[1],'/products/'+p[0]+'/') for p in PRODUCTS]),('Explore',[('Platform','/platform/'),('Use cases','/solutions/'),('Why change','/why-change/'),('Witness Review demo','/demo/')]),('Evaluate',[('Paid pilot','/pilot/'),('Pricing','/pricing/'),('Scorecard','/results/'),('Request a demo','/request-demo/')]),('Company',[('About','/about/'),('Team','/team/'),('Resources','/resources/'),('Trust','/trust/'),('Contact','/contact/'),('Sign in','/sign-in/')])]
     groups=''.join(f'<div class="footer-column"><b>{glyph(title)}{title}</b>'+''.join(f'<a href="{u}">{n}</a>' for n,u in items)+'</div>' for title,items in cols)
     return f'''<footer><svg class="footer-signal" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40H150C247 40 266 33 302 31S389 9 448 12 525 3 589 6 678 5 737 5H1000"/></svg><div class="footer-grid"><div>{brand('dark')}<p>Heat-treatment witness coverage.</p></div>{groups}</div><div class="footer-end"><span>© 2026 FurnaceWitness · Research-stage concept</span><div><a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a><a href="#page-top" class="footer-top">{glyph('Top')}Back to top</a></div></div></footer>'''
 def page(route,title,desc,body,cls=''):
@@ -73,6 +97,8 @@ def page(route,title,desc,body,cls=''):
         motion_js = '<link rel="stylesheet" href="/assets/inspection.css"><link rel="stylesheet" href="/assets/studio.css"><script defer src="/assets/inspection.js"></script><script defer src="/assets/studio.js"></script>'
         if route=='products':
             motion_js += '<link rel="stylesheet" href="/assets/motion.css"><script defer src="/assets/sequences.js"></script>'
+    if route in {'', 'about', 'team'}:
+        motion_js += '<link rel="stylesheet" href="/assets/team.css">'
     navigation = nav('light' if route else 'dark')
     if not route:
         opening = '<div id="page-top"></div><a class="skip" href="#hero">Skip the film</a><div id="door-opening"></div>'
@@ -196,7 +222,7 @@ def form(mode):
         fields+=control('Topic','topic',opts=('General inquiry','Case feedback','Consultant referral','Integrator inquiry','Pilot scoping'))+control('Message','message','textarea')
     return f'''<section class="pad form-section" id="request"><div>{label('Local preview')}<h2>{title}.</h2><p>Describe the record types available. Keep production records out of this form.</p><p class="local-note">Prepare and download a local draft for your team. This preview does not send inquiries.</p></div><form data-intake="{mode}"><div class="fields">{fields}</div><label class="check consent"><input type="checkbox" name="followup" required>Include permission for follow-up in my request.</label><button class="btn solid" type="submit">{action} ↗</button><div class="form-result" role="status"></div></form></section>'''
 def build():
-    page('', 'After the furnace run','Check which furnace load positions have witness evidence.',home(),'home')
+    page('', 'After the furnace run','Check which furnace load positions have witness evidence.',home()+team_section(preview=True),'home')
     for i,p in enumerate(PRODUCTS):
         page('products/'+p[0],p[1],p[2],module_page(i,p),'inner')
     page('products','Products','Four products follow one heat-treatment load.',pagehero('Product suite','Four products follow one load.','Read the documents, review coverage, retain the trace and export the engineer’s decision.')+homepage_rail('products',standalone=True))
@@ -217,7 +243,11 @@ def build():
     page('404','Page not found','Find a product or open the demo.',pagehero('Page not found','That page could not be found.','Return to the product index or open the fictional case.',crosslinks([('View products','/products/'),('Open demo','/demo/')])))
 def info_pages():
     case_url='/resources/annotated-load/'
-    page('about','About','Why FurnaceWitness starts with a single bay.',feature('About FurnaceWitness','Start with the position.','FurnaceWitness is a research-stage concept in Factory Quality & Changeovers. We are testing whether heat-treatment teams will fund a shared record of which positions their qualification evidence represents.',[('The buyer','Quality directors at commercial heat treaters choose the cases, budget and acceptance criteria.'),('The user','Heat-treatment quality engineers inspect evidence and decide what to hold or mark reviewed.'),('The operator','The furnace quality systems lead identifies reliable exports and the owner authorized to provide them.')],[('Discuss a paid pilot','/pilot/'),('Contact the team','/contact/')]))
+    page('about','About','Why FurnaceWitness starts with a single bay.',feature('About FurnaceWitness','Start with the position.','FurnaceWitness is a research-stage concept in Factory Quality & Changeovers. We are testing whether heat-treatment teams will fund a shared record of which positions their qualification evidence represents.',[('The buyer','Quality directors at commercial heat treaters choose the cases, budget and acceptance criteria.'),('The user','Heat-treatment quality engineers inspect evidence and decide what to hold or mark reviewed.'),('The operator','The furnace quality systems lead identifies reliable exports and the owner authorized to provide them.')],[('Discuss a paid pilot','/pilot/'),('Contact the team','/contact/')])+team_section(preview=True))
+    page('team','Team','Meet the fictional team behind the FurnaceWitness concept.',
+         pagehero('Founding team','The people behind the witness record.',
+                  'Product, data engineering and quality systems for position-level furnace evidence.',
+                  link('About FurnaceWitness','/about/'))+team_section())
     page('trust','Trust and permissions','Agree who can provide, review and export evidence.',feature('Trust & permissions','Give each record an owner.','Start with authorized exports from one furnace family. Confirm who can provide the records, who adjudicates the findings and who can export the record.',[('Data owner','Authorize readable sketches, approved diagrams and traces with reliable timestamps. Agree retention, deletion and hosting before transfer.'),('Review owner','The assigned engineer inspects each proposed link and records a decision. A qualified engineer controls batch release.'),('Export owner','Confirm permitted recipients and scope before exporting. Preserve source revisions, reviewer and outstanding gaps.')],[('Review pilot requirements','/pilot/'),('Read privacy information','/legal/privacy/')]))
     resources=[('Annotated load',case_url),('Market context','/resources/market-context/'),('Evaluation scorecard','/results/')]
     page('resources','Resources','Annotated examples and evaluation methods.',feature('Resources','Field notes for a coverage review.','Inspect the fictional finding, examine adjacent capabilities and define a fair baseline.',[(link(n,u),t) for (n,u),t in zip(resources,('Follow 618 from original mark to the reviewed hold.','Read the sources for sensor tracking, job history and load planning.','Prepare the 40-load retrospective comparison.'))],[('Request a guided demo','/request-demo/')]))
